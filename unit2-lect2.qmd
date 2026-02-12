@@ -1,0 +1,424 @@
+---
+title: "Defining Causal Parameters with Potential Outcomes"
+
+format:
+  revealjs:
+    slide-level: 2
+    incremental: true
+    slide-number: true
+    controls: true
+    autoScale: true
+    minScale: 0.6
+    maxScale: 1.0
+    center: false
+    margin: 0.05
+    css: styles.css
+
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+    mathjax:
+      macros:
+        independent: "\\perp\\!\\!\\perp"
+---
+
+# Potential Outcomes
+
+## Setting the stage
+
+![](images/Diagram.jpg){width="100%"}
+
+## Potential outcomes
+
+Potential outcomes were first introduced by Polish statistician Jerzy Neyman (1923).
+
+![](images/Neyman.jpg){width="100%"}
+ - Formalized random variables corresponding to the “potential yields” of agricultural plots under various conditions
+ 
+ 
+## Potential outcomes
+
+Potential outcomes explicitly extended to settings outside of a randomized experiment.
+
+      
+![](images/Rubin.png){width="20%"}
+
+- Potential outcomes explicitly extended to settings outside of a randomized experiment.
+
+## Potential outcomes
+:::{.definition}
+Given an individual's outcome $Y$ and a treatment $A$ taking levels $a\in\mathcal{A}$, $Y^{a}$ is the outcome that would occur had that individual been *assigned* (possibly contrary to fact) treatment level $A=a$.
+:::
+
+- This is ontology - what exists and what does not? I.e., definiting what is sensible to talk about?
+- We posit the existence of potential outcomes $Y^{a}$ for all levels $a\in \mathcal{A}$. Are these variables well-defined? Is $A$ a well-defined intervention?
+  - Consider $A$ corrresponding to BMI, vaccines...
+  
+## Potential outcomes 
+
+![](images/Water.png){width="20%"}
+
+## Example 1
+
+![](images/Bad1.jpg){width="24%"}     
+
+## Example 1
+
+- Population: Postmenopausal individuals, within 5 years of menopause, without cardiovascular disease (CVD)
+- $A$: Initiation of a protocol for hormone replacement therapy (HRT: estrogen and progestin) at baseline (1: yes; 0: no)
+- $Y$: Indicator of incident cardiovascular disease with 5 years post-baseline
+
+## Example 1
+
+- $Y^{a=1}$: Indicator of CVD within 5 years post-baseline under an intervention **to initiate HRT**
+- $Y^{a=0}$: Indicator of CVD within 5 years post-baseline under an intervention **to *not* initiate HRT**
+
+## Example 2:
+      
+![](images/Hernan4.jpg){width="24%"}
+
+## Example 2
+
+- Population: adults during Delta variant wave of COVID with two prior doses of vaccine
+- $A$: Injection with a 3rd dose of vaccine (booster; 1: yes; 0: no)
+- $Y$: COVID-19 related admission to hospital by 60 days
+
+## Example 2
+
+Your turn...
+
+- $Y^{a=1}$: Hospital admission by 60 days under an intervention **to receive booster**
+- $Y^{a=0}$: Hospital admission by 60 days under an intervention **to *not* receive booster**
+
+## Causal effects
+::: {.definition data-title="Individual-level treatment effect"}
+A causal effect of treatment $A$ on $Y$, comparing $a$ and $a'$ is a contrast between $Y^{a}$ and $Y^{a'}$. An additive-causal effect is the difference $Y^{a}-Y^{a'}$.
+:::
+
+Sometimes we will call the additive treatment effect, **The** individual-level treatment effect.
+
+
+## Causal effects
+
+::: {.definition data-title="Sharp-null hypothesis"}
+$P(Y^{a}=Y^{a'})=1$ for all $a, a'$. 
+:::
+
+In other words, no treatment effect for any individual comparing any levels of treatment.
+
+
+## Causal types
+Consider $A$, and $Y$ binary $\{0,1\}$.  
+
+<div>
+<table class="ps-table">
+  <thead>
+    <tr>
+      <th>$Y^{a=1}$</th>
+      <th>$Y^{a=0}$</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>1</td><td>&ldquo;doomed&rdquo;</td></tr>
+    <tr><td>0</td><td>0</td><td>&ldquo;immune&rdquo;</td></tr>
+    <tr><td>1</td><td>0</td><td>&ldquo;causal&rdquo;</td></tr>
+    <tr><td>0</td><td>1</td><td>&ldquo;preventive&rdquo;</td></tr>
+  </tbody>
+</table>
+
+<div class="ps-caption">
+  <span class="cap-label">Table 1:</span> Principal stratum
+</div>
+</div>
+
+The principal stratum variable is a $4$-level variable defined by the values of the joint outcomes $(Y^{a=1}, Y^{a=0})$. (AKA the "ultimate covariate".)
+
+
+## Causal effect parameters
+
+::: {.definition data-title="Average treatment effect (ATE)"}
+An average causal effect of treatment $A$ on $Y$ is a contrast between some function of $\mathbb{E}[Y^{a=1}]$ and some function of $\mathbb{E}[Y^{a=0}]$. 
+:::
+
+## Causal effect parameters
+- $\mathbb{E}[Y^{a=1}]$  vs. $\mathbb{E}[Y^{a=0}]$
+- $\mathbb{E}[Y^{a=1}]-\mathbb{E}[Y^{a=0}]$, causal risk difference. (RD)
+- $\frac{P(Y^{a=1}=1)}{P(Y^{a=0}=1)}$, causal risk ratio (RR)
+- $\frac{P(Y^{a=1}=1) / (1-P(Y^{a=1}=1))}{P(Y^{a=0}=1) / (1-P(Y^{a=0}=1))}$, causal odds ratio (OR)
+
+
+## Properties of the causal RD
+
+$\mathbb{E}[Y^{a=1}]-\mathbb{E}[Y^{a=0}]$
+
+- Average over individual-level causal effects $\mathbb{E}[Y^{a=1}]-\mathbb{E}[Y^{a=0}] = \mathbb{E}[Y^{a=1}-Y^{a=0}]$. 
+  - Why is the causal risk-ratio problematic in this regard?
+- If $\mathbb{E}[Y^{a=1}]-\mathbb{E}[Y^{a=0}]\neq 0$ then the sharp null hypothesis is false.
+
+## Properties of the causal RD
+
+**Proof**: 
+
+$$
+\begin{aligned}
+& P(Y^{a=1}=1)-P(Y^{a=0}=1) \\
+    = & P(Y^{a=1}=1, Y^{a=0}=0) + P(Y^{a=1}=1, Y^{a=0}=1) \\ - & P(Y^{a=1}=0, Y^{a=0}=1) - P(Y^{a=1}=1, Y^{a=0}=1) \\
+    = & P(Y^{a=1}=1, Y^{a=0}=0)  - P(Y^{a=1}=0, Y^{a=0}=1)
+\end{aligned}
+$$
+
+- If treatment is assumed to not "prevent" a good outcome, then the causal RD measures the proportion of the population that is a "Causal type".
+- Otherwise, effects can cancel...
+
+## Decision theory
+
+$\mathbb{E}[Y^{a=1}]$  vs. $\mathbb{E}[Y^{a=0}]$
+- Only contrast necessary for decision theoretic framework of utility maximization
+
+## Precision medicine
+
+::: {.definition data-title="Conditional average treatment effect (CATE)"}
+An average causal effect in some subpopulation defined by some arbitrary random variable $L=l$. 
+:::
+
+## Precision medicine
+
+CATEs form the basis of precision medicine.
+
+- **Step 1:** Measure as rich of a baseline covariate set $L$ as you can.
+- **Step 2:** Learn $\mathbb{E}[Y^{a=1} \mid L=l]$ and $\mathbb{E}[Y^{a=0} \mid L=l]$ for all $l$
+- **Step 3:** For individual $L=l$, treat with A=1 iff $\mathbb{E}[Y^{a=1} \mid L=l]>\mathbb{E}[Y^{a=0} \mid L=l]$.
+
+## Precision medicine
+
+Basis for learning so-called “optimal regime”:
+
+- a rule $g:\mathcal{L}\to\{0,1\}$ such that $\mathbb{E}[Y^{g(L)}]$ (often abbreviated to $\mathbb{E}[Y^{g}]$) is equal to:
+  - $\max\limits_{g^*}\mathbb{E}[Y^{g^*}]$.
+  
+*Note: we will mostly focus on learning $\mathbb{E}[Y^{a} \mid L=l]$ for all $a$ (mostly with $L$ being empty).*
+
+## Effect (measure) modification
+
+Let $$\gamma_{RD}(l) := \mathbb{E}[Y^{a=1} \mid L=l] - \mathbb{E}[Y^{a=0} \mid L=l].$$ Define $\gamma_{RR}(l)$ analogously.
+
+- EMM for RD if $\gamma_{RD}(l) \neq \gamma_{RD}(l')$ for any $l, l'$
+- EMM for RR if $\gamma_{RR}(l) \neq \gamma_{RR}(l')$ for any $l, l'$
+
+
+## Effect (measure) modification
+
+![](images/Good1.jpg){width="32%"}
+
+- L: Indicator of time since menopause at baseline being less than 2 years
+$\gamma_{RD}(1)>\gamma_{RD}(0)$.
+
+## Effect (measure) modification
+
+EMM can explain discrepant results:
+
+- Consider two populations, defined by $P$ and $P^{*}$.
+- Suppose $$\gamma_{RD}(l)=\gamma^*_{RD}(l)$$ for all $l$.
+- We may have $$\mathbb{E}[Y^{a=1} - Y^{a=0}] \neq \mathbb{E}^*[Y^{a=1} - Y^{a=0}]$$ if $P(L=1) \neq P^{*}(L=1)$.
+
+## Effect (measure) modification
+
+EMM can explain discrepant results:
+
+$$
+\begin{aligned}
+&  \mathbb{E}[Y^{a=1} - Y^{a=0}] = \gamma_{RD}(1)P(L=1) + \gamma_{RD}(0)P(L=0) \\ 
+   &  \mathbb{E}^*[Y^{a=1} - Y^{a=0}] = \gamma_{RD}(1)P^*(L=1) + \gamma_{RD}(0)P^*(L=0) \\
+\end{aligned}
+$$
+<p class="fragment"> These discrepancies have explained apparently discrepant results between trial populations and observational study populations, when proper causal methods were applied. </p>
+
+
+## Don't over interpret EMM
+
+Suppose $P(Y^{a}=1 \mid L=l) \neq P(Y^{a}=1 \mid L=l')$ for some $a$. Then:
+
+- $$\gamma_{RD}(l) = \gamma_{RD}(l') \implies \gamma_{RR}(l) \neq \gamma_{RR}(l')$$.
+- $$\gamma_{RR}(l) = \gamma_{RR}(l') \implies \gamma_{RD}(l) \neq \gamma_{RD}(l')$$.
+
+<p class="fragment"> 
+The existence of EMM is not an interesting fact. But at least... 
+$$\gamma_{RD}(l) >0 \iff \gamma_{RR}(l) >1$$.
+</p>
+
+ 
+
+## Learning causal effects
+
+![](images/Diagram.jpg){width="32%"}
+
+## Learning causal effects
+“Fundamental problem of causal inference”
+
+<div class="po-fig">
+  <table class="po-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>$A$</th>
+        <th>$Y$</th>
+        <th>$Y^{0}$</th>
+        <th>$Y^{1}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Person 1</td><td>0</td><td>0</td><td>?</td><td>?</td></tr>
+      <tr><td>Person 2</td><td>0</td><td>1</td><td>?</td><td>?</td></tr>
+      <tr><td>Person 3</td><td>1</td><td>0</td><td>?</td><td>?</td></tr>
+      <tr><td>Person 4</td><td>1</td><td>1</td><td>?</td><td>?</td></tr>
+      <tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+## Identification
+
+::: {.definition data-title="Consistency"}
+Consistency for treatment $A$ with respect to an outcome $Y$ is the following property:
+    $$
+\begin{aligned}
+P(Y=Y^a \mid A=a)=1,
+\end{aligned}
+$$
+    for all $a$. 
+:::
+
+
+## Identification
+
+Some equivalent ways of expressing “consistency”:
+
+- If $A=a$ then $Y=Y^a$ (with probability 1), for all $a$.
+- $Y=Y^{A}$ (with probability 1).
+
+## Identification
+
+Consistency here is an **assumption**. That is, it is a condition we will use to define models. It may well be the case that this condition fails for the true joint distribution, $P$. 
+
+## Identification{.smaller}
+What are some ways that consistency can fail?
+
+- The intervention is defined as "progestin + estrogen", which under the hypothetical intervention will be dosed according to a specific proprietary algorithm (some function of age, weight, BMI). In the observational data, individuals who receive "progestin + estrogen" are dosed according to some unknown rule that varies from doctor to doctor. If dosing is relevant for the outcome, then it will not always be the case that $Y^{a}=Y$ for individuals in the data with $A=a$.
+- BMI as the exposure variable A. There are many ways to “intervene" to change BMI. When we write $Y^a$ we are considering an outcome under an intervention to change BMI. But there are many ways to BMI (some of which are absurd as interventions, but which occur in the data): excercise, diet, ozempic, cancer incidence, amputation...
+
+## Identification{.smaller}
+What is a setting where we can be confident that consistency would hold?
+
+- In a randomized clinical trial we can be reasonably confident that we know precisely what intervention occurred (we have a protocol and monitor administration closely). Then we can be sure to consider potential outcomes defined precisely by this intervention.
+- As we will see, randomized clinical trials a critical feature: the main assumptions we make are reasonably understood as "enforced by design”.
+
+## Identification
+
+Under consistency:
+<div class="po-fig">
+  <table class="po-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>$A$</th>
+        <th>$Y$</th>
+        <th>$Y^{0}$</th>
+        <th>$Y^{1}$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Person 1</td><td>0</td><td>0</td><td>0</td><td>?</td></tr>
+      <tr><td>Person 2</td><td>0</td><td>1</td><td>1</td><td>?</td></tr>
+      <tr><td>Person 3</td><td>1</td><td>0</td><td>?</td><td>0</td></tr>
+      <tr><td>Person 4</td><td>1</td><td>1</td><td>?</td><td>1</td></tr>
+      <tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+    </tbody>
+  </table>
+</div>
+
+With consistency, alone, can we learn anything?
+
+
+## Identification
+
+Suppose we would implement a policy of administering HRT if we could guarantee that the risk of CVD under that policy was less than 0.15. 
+
+- It thus follows that we will treat everyone if $U(P) < 0.15$
+
+## Identification
+
+Suppose we have the following:
+
+- $P(Y \mid A=1) =0.01$
+- $P(A=1)=0.9$
+    \item Under no assumptions, we have that $U(P)=1$
+    \item Under consistency, we have that
+    $$
+\begin{aligned}
+U(P) & = \mathbb{E}[Y \mid A=1]P(A=1) + P(A=0) \\
+             & = (0.01)(0.9) + 0.1 \\
+             & = 0.109 < 0.15.
+\end{aligned}
+$$    
+
+
+
+## Identification
+
+
+::: {.definition data-title="(Marginal) Exchangeability"}
+(Marginal) Exchangeability for treatment $A$ with respect to an outcome $Y$ is the following property:
+    $$
+\begin{aligned}
+Y^a \perp A
+\end{aligned}
+$$
+    for all $a$.
+:::
+
+(Note: $\perp$ is short hand for "independent")
+
+
+## Identification
+
+A first simple proof of identification:
+    $$
+\begin{aligned}
+&  \mathbb{E}[Y^{a}] = \mathbb{E}[Y^{a} \mid A=a] = \mathbb{E}[Y \mid A=a]
+\end{aligned}
+$$
+
+Apparently we have used marginal exchangeability, then consistency....but...
+
+**Warning**: If $P(A=a)=0$ then $\mathbb{E}[Y^{a} \mid A=a]$ is not defined: there is no such subpopulation with $A=a$.
+
+Therefore we need an additional assumption.
+
+## Identification
+
+
+::: {.definition data-title="(Marginal) Positivity"}
+(Marginal) positivity for treatment $A$ with respect to an outcome $Y$ is the following property:
+    $$
+\begin{aligned}
+P(A=a)>0
+\end{aligned}
+$$
+    for all $a$.
+:::
+
+
+## Identification{.smaller}
+
+(Marginal) exchangeability and positivity are assumptions. It may well be the case that these conditions fail for the true law, $P$. What is a setting where we can be confident that consistency would hold? 
+    - In a RCT, treatment is supposedly **randomly assigned**. Suppose $V$ is the collection of every single random variable that has been realized by baseline, except for the inputs of a random number generator. When *randomization* has worked correctly, we should have that $V \perp A$. Remember that $(Y^{a=1}, Y^{a=0})$ can be thought of as baseline variables, already realized (our “fate”, so to speak, which, under consistency, we get to later measure, for the treatment we actually receive, $Y=Y^A$). It stands to reason then that  $(Y^{a=1}, Y^{a=0}) \subset V$ and so $(Y^{a=1}, Y^{a=0}) \perp A$.\footnote{Note that this joint independence implies marginal exchangeability, but not vice versa.}
+- Likewise, in a RCT, our randomization machine is usually set up to give positive probability to each treatment.
+
+\textbf{Take-home: }P.O. helps us understand why RCTs are so useful. If we consider a model defined by consistency, marginal exchangeability and positivity, $\mathcal{M}$ we can be quite confident that the true law $P \in \mathcal{M}^F$, and identification results follow.
+
+
+
+

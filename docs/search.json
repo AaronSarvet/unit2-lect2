@@ -1,0 +1,289 @@
+[
+  {
+    "objectID": "unit2-lect2.html#setting-the-stage",
+    "href": "unit2-lect2.html#setting-the-stage",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Setting the stage",
+    "text": "Setting the stage"
+  },
+  {
+    "objectID": "unit2-lect2.html#potential-outcomes-1",
+    "href": "unit2-lect2.html#potential-outcomes-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Potential outcomes",
+    "text": "Potential outcomes\nPotential outcomes were first introduced by Polish statistician Jerzy Neyman (1923).\n - Formalized random variables corresponding to the “potential yields” of agricultural plots under various conditions"
+  },
+  {
+    "objectID": "unit2-lect2.html#potential-outcomes-2",
+    "href": "unit2-lect2.html#potential-outcomes-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Potential outcomes",
+    "text": "Potential outcomes\nPotential outcomes explicitly extended to settings outside of a randomized experiment.\n\n\nPotential outcomes explicitly extended to settings outside of a randomized experiment."
+  },
+  {
+    "objectID": "unit2-lect2.html#potential-outcomes-3",
+    "href": "unit2-lect2.html#potential-outcomes-3",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Potential outcomes",
+    "text": "Potential outcomes\n\nGiven an individual’s outcome \\(Y\\) and a treatment \\(A\\) taking levels \\(a\\in\\mathcal{A}\\), \\(Y^{a}\\) is the outcome that would occur had that individual been assigned (possibly contrary to fact) treatment level \\(A=a\\).\n\n\nThis is ontology - what exists and what does not? I.e., definiting what is sensible to talk about?\nWe posit the existence of potential outcomes \\(Y^{a}\\) for all levels \\(a\\in \\mathcal{A}\\). Are these variables well-defined? Is \\(A\\) a well-defined intervention?\n\nConsider \\(A\\) corrresponding to BMI, vaccines…"
+  },
+  {
+    "objectID": "unit2-lect2.html#potential-outcomes-4",
+    "href": "unit2-lect2.html#potential-outcomes-4",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Potential outcomes",
+    "text": "Potential outcomes"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-1",
+    "href": "unit2-lect2.html#example-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 1",
+    "text": "Example 1"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-1-1",
+    "href": "unit2-lect2.html#example-1-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 1",
+    "text": "Example 1\n\nPopulation: Postmenopausal individuals, within 5 years of menopause, without cardiovascular disease (CVD)\n\\(A\\): Initiation of a protocol for hormone replacement therapy (HRT: estrogen and progestin) at baseline (1: yes; 0: no)\n\\(Y\\): Indicator of incident cardiovascular disease with 5 years post-baseline"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-1-2",
+    "href": "unit2-lect2.html#example-1-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 1",
+    "text": "Example 1\n\n\\(Y^{a=1}\\): Indicator of CVD within 5 years post-baseline under an intervention to initiate HRT\n\\(Y^{a=0}\\): Indicator of CVD within 5 years post-baseline under an intervention to not initiate HRT"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-2",
+    "href": "unit2-lect2.html#example-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 2:",
+    "text": "Example 2:"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-2-1",
+    "href": "unit2-lect2.html#example-2-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 2",
+    "text": "Example 2\n\nPopulation: adults during Delta variant wave of COVID with two prior doses of vaccine\n\\(A\\): Injection with a 3rd dose of vaccine (booster; 1: yes; 0: no)\n\\(Y\\): COVID-19 related admission to hospital by 60 days"
+  },
+  {
+    "objectID": "unit2-lect2.html#example-2-2",
+    "href": "unit2-lect2.html#example-2-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Example 2",
+    "text": "Example 2\nYour turn…\n\n\\(Y^{a=1}\\): Hospital admission by 60 days under an intervention to receive booster\n\\(Y^{a=0}\\): Hospital admission by 60 days under an intervention to not receive booster"
+  },
+  {
+    "objectID": "unit2-lect2.html#causal-effects",
+    "href": "unit2-lect2.html#causal-effects",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Causal effects",
+    "text": "Causal effects\n\nA causal effect of treatment \\(A\\) on \\(Y\\), comparing \\(a\\) and \\(a'\\) is a contrast between \\(Y^{a}\\) and \\(Y^{a'}\\). An additive-causal effect is the difference \\(Y^{a}-Y^{a'}\\).\n\nSometimes we will call the additive treatment effect, The individual-level treatment effect."
+  },
+  {
+    "objectID": "unit2-lect2.html#causal-effects-1",
+    "href": "unit2-lect2.html#causal-effects-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Causal effects",
+    "text": "Causal effects\n\n\\(P(Y^{a}=Y^{a'})=1\\) for all \\(a, a'\\).\n\nIn other words, no treatment effect for any individual comparing any levels of treatment."
+  },
+  {
+    "objectID": "unit2-lect2.html#causal-types",
+    "href": "unit2-lect2.html#causal-types",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Causal types",
+    "text": "Causal types\nConsider \\(A\\), and \\(Y\\) binary \\(\\{0,1\\}\\).\n\n\n\n\n\n\\(Y^{a=1}\\)\n\n\n\\(Y^{a=0}\\)\n\n\n\n\n\n\n\n\n1\n\n\n1\n\n\n“doomed”\n\n\n\n\n0\n\n\n0\n\n\n“immune”\n\n\n\n\n1\n\n\n0\n\n\n“causal”\n\n\n\n\n0\n\n\n1\n\n\n“preventive”\n\n\n\n\n\nTable 1: Principal stratum\n\n\nThe principal stratum variable is a \\(4\\)-level variable defined by the values of the joint outcomes \\((Y^{a=1}, Y^{a=0})\\). (AKA the “ultimate covariate”.)"
+  },
+  {
+    "objectID": "unit2-lect2.html#causal-effect-parameters",
+    "href": "unit2-lect2.html#causal-effect-parameters",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Causal effect parameters",
+    "text": "Causal effect parameters\n\nAn average causal effect of treatment \\(A\\) on \\(Y\\) is a contrast between some function of \\(\\mathbb{E}[Y^{a=1}]\\) and some function of \\(\\mathbb{E}[Y^{a=0}]\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#causal-effect-parameters-1",
+    "href": "unit2-lect2.html#causal-effect-parameters-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Causal effect parameters",
+    "text": "Causal effect parameters\n\n\\(\\mathbb{E}[Y^{a=1}]\\) vs. \\(\\mathbb{E}[Y^{a=0}]\\)\n\\(\\mathbb{E}[Y^{a=1}]-\\mathbb{E}[Y^{a=0}]\\), causal risk difference. (RD)\n\\(\\frac{P(Y^{a=1}=1)}{P(Y^{a=0}=1)}\\), causal risk ratio (RR)\n\\(\\frac{P(Y^{a=1}=1) / (1-P(Y^{a=1}=1))}{P(Y^{a=0}=1) / (1-P(Y^{a=0}=1))}\\), causal odds ratio (OR)"
+  },
+  {
+    "objectID": "unit2-lect2.html#properties-of-the-causal-rd",
+    "href": "unit2-lect2.html#properties-of-the-causal-rd",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Properties of the causal RD",
+    "text": "Properties of the causal RD\n\\(\\mathbb{E}[Y^{a=1}]-\\mathbb{E}[Y^{a=0}]\\)\n\nAverage over individual-level causal effects \\(\\mathbb{E}[Y^{a=1}]-\\mathbb{E}[Y^{a=0}] = \\mathbb{E}[Y^{a=1}-Y^{a=0}]\\).\n\nWhy is the causal risk-ratio problematic in this regard?\n\nIf \\(\\mathbb{E}[Y^{a=1}]-\\mathbb{E}[Y^{a=0}]\\neq 0\\) then the sharp null hypothesis is false."
+  },
+  {
+    "objectID": "unit2-lect2.html#properties-of-the-causal-rd-1",
+    "href": "unit2-lect2.html#properties-of-the-causal-rd-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Properties of the causal RD",
+    "text": "Properties of the causal RD\nProof:\n\\[\n\\begin{aligned}\n& P(Y^{a=1}=1)-P(Y^{a=0}=1) \\\\\n    = & P(Y^{a=1}=1, Y^{a=0}=0) + P(Y^{a=1}=1, Y^{a=0}=1) \\\\ - & P(Y^{a=1}=0, Y^{a=0}=1) - P(Y^{a=1}=1, Y^{a=0}=1) \\\\\n    = & P(Y^{a=1}=1, Y^{a=0}=0)  - P(Y^{a=1}=0, Y^{a=0}=1)\n\\end{aligned}\n\\]\n\nIf treatment is assumed to not “prevent” a good outcome, then the causal RD measures the proportion of the population that is a “Causal type”.\nOtherwise, effects can cancel…"
+  },
+  {
+    "objectID": "unit2-lect2.html#decision-theory",
+    "href": "unit2-lect2.html#decision-theory",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Decision theory",
+    "text": "Decision theory\n\\(\\mathbb{E}[Y^{a=1}]\\) vs. \\(\\mathbb{E}[Y^{a=0}]\\) - Only contrast necessary for decision theoretic framework of utility maximization"
+  },
+  {
+    "objectID": "unit2-lect2.html#precision-medicine",
+    "href": "unit2-lect2.html#precision-medicine",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Precision medicine",
+    "text": "Precision medicine\n\nAn average causal effect in some subpopulation defined by some arbitrary random variable \\(L=l\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#precision-medicine-1",
+    "href": "unit2-lect2.html#precision-medicine-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Precision medicine",
+    "text": "Precision medicine\nCATEs form the basis of precision medicine.\n\nStep 1: Measure as rich of a baseline covariate set \\(L\\) as you can.\nStep 2: Learn \\(\\mathbb{E}[Y^{a=1} \\mid L=l]\\) and \\(\\mathbb{E}[Y^{a=0} \\mid L=l]\\) for all \\(l\\)\nStep 3: For individual \\(L=l\\), treat with A=1 iff \\(\\mathbb{E}[Y^{a=1} \\mid L=l]&gt;\\mathbb{E}[Y^{a=0} \\mid L=l]\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#precision-medicine-2",
+    "href": "unit2-lect2.html#precision-medicine-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Precision medicine",
+    "text": "Precision medicine\nBasis for learning so-called “optimal regime”:\n\na rule \\(g:\\mathcal{L}\\to\\{0,1\\}\\) such that \\(\\mathbb{E}[Y^{g(L)}]\\) (often abbreviated to \\(\\mathbb{E}[Y^{g}]\\)) is equal to:\n\n\\(\\max\\limits_{g^*}\\mathbb{E}[Y^{g^*}]\\).\n\n\nNote: we will mostly focus on learning \\(\\mathbb{E}[Y^{a} \\mid L=l]\\) for all \\(a\\) (mostly with \\(L\\) being empty)."
+  },
+  {
+    "objectID": "unit2-lect2.html#effect-measure-modification",
+    "href": "unit2-lect2.html#effect-measure-modification",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Effect (measure) modification",
+    "text": "Effect (measure) modification\nLet \\[\\gamma_{RD}(l) := \\mathbb{E}[Y^{a=1} \\mid L=l] - \\mathbb{E}[Y^{a=0} \\mid L=l].\\] Define \\(\\gamma_{RR}(l)\\) analogously.\n\nEMM for RD if \\(\\gamma_{RD}(l) \\neq \\gamma_{RD}(l')\\) for any \\(l, l'\\)\nEMM for RR if \\(\\gamma_{RR}(l) \\neq \\gamma_{RR}(l')\\) for any \\(l, l'\\)"
+  },
+  {
+    "objectID": "unit2-lect2.html#effect-measure-modification-1",
+    "href": "unit2-lect2.html#effect-measure-modification-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Effect (measure) modification",
+    "text": "Effect (measure) modification\n\n\nL: Indicator of time since menopause at baseline being less than 2 years \\(\\gamma_{RD}(1)&gt;\\gamma_{RD}(0)\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#effect-measure-modification-2",
+    "href": "unit2-lect2.html#effect-measure-modification-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Effect (measure) modification",
+    "text": "Effect (measure) modification\nEMM can explain discrepant results:\n\nConsider two populations, defined by \\(P\\) and \\(P^{*}\\).\nSuppose \\[\\gamma_{RD}(l)=\\gamma^*_{RD}(l)\\] for all \\(l\\).\nWe may have \\[\\mathbb{E}[Y^{a=1} - Y^{a=0}] \\neq \\mathbb{E}^*[Y^{a=1} - Y^{a=0}]\\] if \\(P(L=1) \\neq P^{*}(L=1)\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#effect-measure-modification-3",
+    "href": "unit2-lect2.html#effect-measure-modification-3",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Effect (measure) modification",
+    "text": "Effect (measure) modification\nEMM can explain discrepant results:\n\\[\n\\begin{aligned}\n&  \\mathbb{E}[Y^{a=1} - Y^{a=0}] = \\gamma_{RD}(1)P(L=1) + \\gamma_{RD}(0)P(L=0) \\\\\n   &  \\mathbb{E}^*[Y^{a=1} - Y^{a=0}] = \\gamma_{RD}(1)P^*(L=1) + \\gamma_{RD}(0)P^*(L=0) \\\\\n\\end{aligned}\n\\]\n\nThese discrepancies have explained apparently discrepant results between trial populations and observational study populations, when proper causal methods were applied."
+  },
+  {
+    "objectID": "unit2-lect2.html#dont-over-interpret-emm",
+    "href": "unit2-lect2.html#dont-over-interpret-emm",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Don’t over interpret EMM",
+    "text": "Don’t over interpret EMM\nSuppose \\(P(Y^{a}=1 \\mid L=l) \\neq P(Y^{a}=1 \\mid L=l')\\) for some \\(a\\). Then:\n\n\\[\\gamma_{RD}(l) = \\gamma_{RD}(l') \\implies \\gamma_{RR}(l) \\neq \\gamma_{RR}(l')\\].\n\\[\\gamma_{RR}(l) = \\gamma_{RR}(l') \\implies \\gamma_{RD}(l) \\neq \\gamma_{RD}(l')\\].\n\n\nThe existence of EMM is not an interesting fact. But at least… \\[\\gamma_{RD}(l) &gt;0 \\iff \\gamma_{RR}(l) &gt;1\\]."
+  },
+  {
+    "objectID": "unit2-lect2.html#learning-causal-effects",
+    "href": "unit2-lect2.html#learning-causal-effects",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Learning causal effects",
+    "text": "Learning causal effects"
+  },
+  {
+    "objectID": "unit2-lect2.html#learning-causal-effects-1",
+    "href": "unit2-lect2.html#learning-causal-effects-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Learning causal effects",
+    "text": "Learning causal effects\n“Fundamental problem of causal inference”\n\n\n\n\n\n\n\n\\(A\\)\n\n\n\\(Y\\)\n\n\n\\(Y^{0}\\)\n\n\n\\(Y^{1}\\)\n\n\n\n\n\n\nPerson 1\n\n\n0\n\n\n0\n\n\n?\n\n\n?\n\n\n\n\nPerson 2\n\n\n0\n\n\n1\n\n\n?\n\n\n?\n\n\n\n\nPerson 3\n\n\n1\n\n\n0\n\n\n?\n\n\n?\n\n\n\n\nPerson 4\n\n\n1\n\n\n1\n\n\n?\n\n\n?\n\n\n\n\n⋮\n\n\n⋮\n\n\n⋮\n\n\n⋮\n\n\n⋮"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification",
+    "href": "unit2-lect2.html#identification",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\n\nConsistency for treatment \\(A\\) with respect to an outcome \\(Y\\) is the following property: \\[\n\\begin{aligned}\nP(Y=Y^a \\mid A=a)=1,\n\\end{aligned}\n\\] for all \\(a\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-1",
+    "href": "unit2-lect2.html#identification-1",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nSome equivalent ways of expressing “consistency”:\n\nIf \\(A=a\\) then \\(Y=Y^a\\) (with probability 1), for all \\(a\\).\n\\(Y=Y^{A}\\) (with probability 1)."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-2",
+    "href": "unit2-lect2.html#identification-2",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nConsistency here is an assumption. That is, it is a condition we will use to define models. It may well be the case that this condition fails for the true joint distribution, \\(P\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-3",
+    "href": "unit2-lect2.html#identification-3",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nWhat are some ways that consistency can fail?\n\nThe intervention is defined as “progestin + estrogen”, which under the hypothetical intervention will be dosed according to a specific proprietary algorithm (some function of age, weight, BMI). In the observational data, individuals who receive “progestin + estrogen” are dosed according to some unknown rule that varies from doctor to doctor. If dosing is relevant for the outcome, then it will not always be the case that \\(Y^{a}=Y\\) for individuals in the data with \\(A=a\\).\nBMI as the exposure variable A. There are many ways to “intervene” to change BMI. When we write \\(Y^a\\) we are considering an outcome under an intervention to change BMI. But there are many ways to BMI (some of which are absurd as interventions, but which occur in the data): excercise, diet, ozempic, cancer incidence, amputation…"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-4",
+    "href": "unit2-lect2.html#identification-4",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nWhat is a setting where we can be confident that consistency would hold?\n\nIn a randomized clinical trial we can be reasonably confident that we know precisely what intervention occurred (we have a protocol and monitor administration closely). Then we can be sure to consider potential outcomes defined precisely by this intervention.\nAs we will see, randomized clinical trials a critical feature: the main assumptions we make are reasonably understood as “enforced by design”."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-5",
+    "href": "unit2-lect2.html#identification-5",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nUnder consistency:\n\n\n\n\n\n\n\n\\(A\\)\n\n\n\\(Y\\)\n\n\n\\(Y^{0}\\)\n\n\n\\(Y^{1}\\)\n\n\n\n\n\n\nPerson 1\n\n\n0\n\n\n0\n\n\n0\n\n\n?\n\n\n\n\nPerson 2\n\n\n0\n\n\n1\n\n\n1\n\n\n?\n\n\n\n\nPerson 3\n\n\n1\n\n\n0\n\n\n?\n\n\n0\n\n\n\n\nPerson 4\n\n\n1\n\n\n1\n\n\n?\n\n\n1\n\n\n\n\n⋮\n\n\n⋮\n\n\n⋮\n\n\n⋮\n\n\n⋮\n\n\n\n\n\nWith consistency, alone, can we learn anything?"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-6",
+    "href": "unit2-lect2.html#identification-6",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nSuppose we would implement a policy of administering HRT if we could guarantee that the risk of CVD under that policy was less than 0.15.\n\nIt thus follows that we will treat everyone if \\(U(P) &lt; 0.15\\)"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-7",
+    "href": "unit2-lect2.html#identification-7",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nSuppose we have the following:\n\n\\(P(Y \\mid A=1) =0.01\\)\n\\(P(A=1)=0.9\\)\nUnder no assumptions, we have that \\(U(P)=1\\)\nUnder consistency, we have that \\[\n\\begin{aligned}\nU(P) & = \\mathbb{E}[Y \\mid A=1]P(A=1) + P(A=0) \\\\\n           & = (0.01)(0.9) + 0.1 \\\\\n           & = 0.109 &lt; 0.15.\n\\end{aligned}\n\\]"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-8",
+    "href": "unit2-lect2.html#identification-8",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\n\n(Marginal) Exchangeability for treatment \\(A\\) with respect to an outcome \\(Y\\) is the following property: \\[\n\\begin{aligned}\nY^a \\perp A\n\\end{aligned}\n\\] for all \\(a\\).\n\n(Note: \\(\\perp\\) is short hand for “independent”)"
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-9",
+    "href": "unit2-lect2.html#identification-9",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\nA first simple proof of identification: \\[\n\\begin{aligned}\n&  \\mathbb{E}[Y^{a}] = \\mathbb{E}[Y^{a} \\mid A=a] = \\mathbb{E}[Y \\mid A=a]\n\\end{aligned}\n\\]\nApparently we have used marginal exchangeability, then consistency….but…\nWarning: If \\(P(A=a)=0\\) then \\(\\mathbb{E}[Y^{a} \\mid A=a]\\) is not defined: there is no such subpopulation with \\(A=a\\).\nTherefore we need an additional assumption."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-10",
+    "href": "unit2-lect2.html#identification-10",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\n\n(Marginal) positivity for treatment \\(A\\) with respect to an outcome \\(Y\\) is the following property: \\[\n\\begin{aligned}\nP(A=a)&gt;0\n\\end{aligned}\n\\] for all \\(a\\)."
+  },
+  {
+    "objectID": "unit2-lect2.html#identification-11",
+    "href": "unit2-lect2.html#identification-11",
+    "title": "Defining Causal Parameters with Potential Outcomes",
+    "section": "Identification",
+    "text": "Identification\n(Marginal) exchangeability and positivity are assumptions. It may well be the case that these conditions fail for the true law, \\(P\\). What is a setting where we can be confident that consistency would hold? - In a RCT, treatment is supposedly randomly assigned. Suppose \\(V\\) is the collection of every single random variable that has been realized by baseline, except for the inputs of a random number generator. When randomization has worked correctly, we should have that \\(V \\perp A\\). Remember that \\((Y^{a=1}, Y^{a=0})\\) can be thought of as baseline variables, already realized (our “fate”, so to speak, which, under consistency, we get to later measure, for the treatment we actually receive, \\(Y=Y^A\\)). It stands to reason then that \\((Y^{a=1}, Y^{a=0}) \\subset V\\) and so \\((Y^{a=1}, Y^{a=0}) \\perp A\\). - Likewise, in a RCT, our randomization machine is usually set up to give positive probability to each treatment.\nP.O. helps us understand why RCTs are so useful. If we consider a model defined by consistency, marginal exchangeability and positivity, \\(\\mathcal{M}\\) we can be quite confident that the true law \\(P \\in \\mathcal{M}^F\\), and identification results follow."
+  }
+]
